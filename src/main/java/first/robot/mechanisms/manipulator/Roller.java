@@ -9,7 +9,6 @@ import org.wpilib.epilogue.Logged;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.telemetry.Telemetry;
 import org.wpilib.telemetry.TelemetryTable;
-import org.wpilib.units.measure.Velocity;
 
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -18,8 +17,8 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import first.bearlib.BearMechanism;
 import first.bearlib.BearSim;
-import first.bearlib.statemachine.BearMachine;
-import first.bearlib.statemachine.State;
+import first.bearlib.bearstate.BearMachine;
+import first.bearlib.bearstate.State;
 import first.robot.teleop.Pilot;
 import lombok.Getter;
 
@@ -36,7 +35,7 @@ public class Roller extends BearMechanism {
 
     public final State RUN = state.addState("RUN", runAtSpeed(1020));
     public final State HOLD = state.addState("HOLD", runAtSpeed(0.0));
-    public final State SubLevel = state.addState("Sub", runAtSpeed(1020));
+    public final State SubLevel = state.addState("SUB", runAtSpeed(1020));
     public final State REVERSE = state.addState("REVERSE", runAtSpeed(-1020));
 
     private RollerSim rollerSim;

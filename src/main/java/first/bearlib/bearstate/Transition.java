@@ -1,4 +1,4 @@
-package first.bearlib.statemachine;
+package first.bearlib.bearstate;
 
 import java.util.function.BooleanSupplier;
 

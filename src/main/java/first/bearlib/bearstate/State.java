@@ -1,10 +1,11 @@
-package first.bearlib.statemachine;
+package first.bearlib.bearstate;
 
 import java.util.ArrayList;
 import java.util.function.BooleanSupplier;
 
 import org.wpilib.command3.Command;
-import first.bearlib.statemachine.Transition.NeedsConditionTransition;
+
+import first.bearlib.bearstate.Transition.NeedsConditionTransition;
 
 /**
  * A simple action behavior for a mechanism.

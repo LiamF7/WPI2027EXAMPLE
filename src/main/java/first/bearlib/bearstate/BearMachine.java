@@ -1,4 +1,4 @@
-package first.bearlib.statemachine;
+package first.bearlib.bearstate;
 
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;

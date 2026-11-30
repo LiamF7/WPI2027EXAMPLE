@@ -14,8 +14,8 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import first.bearlib.BearMechanism;
-import first.bearlib.statemachine.BearMachine;
-import first.bearlib.statemachine.State;
+import first.bearlib.bearstate.BearMachine;
+import first.bearlib.bearstate.State;
 import lombok.Getter;
 
 public class Arm extends BearMechanism {
@@ -85,7 +85,7 @@ public class Arm extends BearMechanism {
         return run(co -> {
             this.setPV(setpoint.angle.in(Rotations));
             co.park();
-        }).named("ARM GO TO" + setpoint);
+        }).named("ARM GO TO " + setpoint);
     }
 
     /**

@@ -6,8 +6,8 @@ import org.wpilib.command3.Command;
 import org.wpilib.command3.Trigger;
 import org.wpilib.driverstation.RobotState;
 
-import first.bearlib.statemachine.BearMachine;
-import first.bearlib.statemachine.State;
+import first.bearlib.bearstate.BearMachine;
+import first.bearlib.bearstate.State;
 import first.robot.mechanisms.elevator.Elevator;
 import first.robot.mechanisms.manipulator.Arm;
 import first.robot.mechanisms.manipulator.Roller;
