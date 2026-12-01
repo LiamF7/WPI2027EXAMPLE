@@ -8,6 +8,7 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import first.bearlib.BearMechanism;
+import first.bearlib.bearstate.State;
 import first.bearlib.statemachine.BearMachine;
 import lombok.Getter;
 
@@ -19,6 +20,14 @@ public class Climber extends BearMechanism {
 
     @Getter
     private final BearMachine state = new BearMachine();
+
+    public final State HOME = state.addState("HOME", this.goToSetpoint(Setpoint.HOME));
+    public final State OUT = state.addState("OUT", this.goToSetpoint(Setpoint.OUT));
+
+    public enum Setpoint{
+    HOME(Rotations.of(0.0).in(Rotations)),
+    OUT(Rotations.of(8.0).in(Rotations));
+    }
 
     public Climber() {
         super("Climber", 2, new CANBus("Default Name"));
@@ -33,7 +42,14 @@ public class Climber extends BearMechanism {
         kD(0);
         kG(0);
         gravityArmPositionOffset(0.25);
+        addConfig();
     }
+
+    private Command goToSetpoint(Setpoint setpoint) {
+        return run(co -> {
+            this.setPV(setpoint.angle.in(Rotations));
+            co.park();
+        }).named("CLIMBER GO TO" + setpoint);
 
     @Override
     public void log() {
