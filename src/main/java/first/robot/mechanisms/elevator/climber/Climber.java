@@ -1,5 +1,6 @@
 package first.robot.mechanisms.elevator.climber;
 
+import org.wpilib.command3.Command;
 import org.wpilib.telemetry.Telemetry;
 import org.wpilib.telemetry.TelemetryTable;
 
@@ -8,8 +9,8 @@ import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import first.bearlib.BearMechanism;
+import first.bearlib.bearstate.BearMachine;
 import first.bearlib.bearstate.State;
-import first.bearlib.statemachine.BearMachine;
 import lombok.Getter;
 
 public class Climber extends BearMechanism {
@@ -21,13 +22,13 @@ public class Climber extends BearMechanism {
     @Getter
     private final BearMachine state = new BearMachine();
 
-    public final State HOME = state.addState("HOME", this.goToSetpoint(Setpoint.HOME));
-    public final State OUT = state.addState("OUT", this.goToSetpoint(Setpoint.OUT));
+    // public final State HOME = state.addState("HOME", this.goToSetpoint(Setpoint.HOME));
+    // public final State OUT = state.addState("OUT", this.goToSetpoint(Setpoint.OUT));
 
-    public enum Setpoint{
-    HOME(Rotations.of(0.0).in(Rotations)),
-    OUT(Rotations.of(8.0).in(Rotations));
-    }
+    // public enum Setpoint{
+    // HOME(Rotations.of(0.0).in(Rotations)),
+    // OUT(Rotations.of(8.0).in(Rotations));
+    // }
 
     public Climber() {
         super("Climber", 2, new CANBus("Default Name"));
@@ -45,11 +46,12 @@ public class Climber extends BearMechanism {
         addConfig();
     }
 
-    private Command goToSetpoint(Setpoint setpoint) {
-        return run(co -> {
-            this.setPV(setpoint.angle.in(Rotations));
-            co.park();
-        }).named("CLIMBER GO TO" + setpoint);
+    // private Command goToSetpoint(Setpoint setpoint) {
+    //     return run(co -> {
+    //         this.setPV(setpoint.angle.in(Rotations));
+    //         co.park();
+    //     }).named("CLIMBER GO TO" + setpoint);
+    // }
 
     @Override
     public void log() {

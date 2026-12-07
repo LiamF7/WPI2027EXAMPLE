@@ -140,6 +140,7 @@ public class BearMechanism implements Mechanism {
     
     // 2027 periodic call
     Scheduler.getDefault().addPeriodic(this::periodic);
+    Scheduler.getDefault().addPeriodic(this:: log);
   }
 
   /** Refresh status signals, log faults. */
@@ -156,7 +157,6 @@ public class BearMechanism implements Mechanism {
     logFaults(motor);
 
     table.log("Status", isReady());
-    log();
   }
 
   /**

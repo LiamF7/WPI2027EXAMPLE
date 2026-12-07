@@ -18,8 +18,8 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import first.bearlib.BearMechanism;
 import first.bearlib.BearSim;
-import first.bearlib.statemachine.BearMachine;
-import first.bearlib.statemachine.State;
+import first.bearlib.bearstate.BearMachine;
+import first.bearlib.bearstate.State;
 import lombok.Getter;
 
 public class Elevator implements Mechanism {

@@ -5,7 +5,6 @@ import static org.wpilib.units.Units.RPM;
 
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.epilogue.Logged;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.telemetry.Telemetry;
 import org.wpilib.telemetry.TelemetryTable;
@@ -56,12 +55,10 @@ public class Roller extends BearMechanism {
         kP(0.006);
         kV(0.093);
         kS(0.011);
-
-        Scheduler.getDefault().addPeriodic(this::log);
+        addConfig();
 
         RUN.to(SubLevel).when(()-> getVelocity() > 500);
 
-        addConfig();
         state.start(HOLD);
 
         if(RobotBase.isSimulation()){
@@ -73,7 +70,6 @@ public class Roller extends BearMechanism {
     /**
      * Signals whether the roller has a piece.
      */
-    @Logged
     public boolean hasPiece() {
         return getSupplyCurrent() >= PIECE_THRESHOLD;
     }
